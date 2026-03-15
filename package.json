@@ -1,0 +1,169 @@
+{
+	"$schema": "https://www.raycast.com/schemas/extension.json",
+	"name": "throughput",
+	"title": "Throughput",
+	"type": "module",
+	"description": "A powerful, highly customizable network speed monitor for your status bar. Designed for accuracy and flexibility, this extension updates near-instantly to give you the truest picture of your bandwidth usage.",
+	"icon": "extension-icon.png",
+	"author": "irfnd",
+	"platforms": [
+		"macOS"
+	],
+	"categories": [
+		"System",
+		"Data",
+		"Documentation",
+		"Other"
+	],
+	"license": "MIT",
+	"commands": [
+		{
+			"name": "network-monitor",
+			"title": "Network Monitor",
+			"description": "Real-time network speed monitor in the menu bar",
+			"mode": "menu-bar",
+			"interval": "10s"
+		},
+		{
+			"name": "network-detail",
+			"title": "Network Detail",
+			"description": "Detail information of your network",
+			"mode": "view"
+		}
+	],
+	"preferences": [
+		{
+			"name": "trafficIcon",
+			"title": "Traffic Icon",
+			"description": "Predefined icon shown in the menu bar",
+			"type": "dropdown",
+			"required": false,
+			"default": "bolt",
+			"data": [
+				{
+					"title": "⚡ Bolt",
+					"value": "bolt"
+				},
+				{
+					"title": "📡 Antenna",
+					"value": "antenna"
+				},
+				{
+					"title": "🌐 Globe",
+					"value": "globe"
+				},
+				{
+					"title": "📶 Signal",
+					"value": "signal"
+				},
+				{
+					"title": "🔗 Link",
+					"value": "link"
+				},
+				{
+					"title": "None",
+					"value": "none"
+				}
+			]
+		},
+		{
+			"name": "customIcon",
+			"title": "Custom Icon",
+			"description": "Type any emoji or character to override the predefined icon (leave empty to use predefined)",
+			"type": "textfield",
+			"required": false,
+			"default": ""
+		},
+		{
+			"name": "textPreset",
+			"title": "Text Preset",
+			"description": "Predefined format for speeds in the menu bar",
+			"type": "dropdown",
+			"required": false,
+			"default": "full",
+			"data": [
+				{
+					"title": "Full (↓ 1.2 MB/s ↑ 340 KB/s)",
+					"value": "full"
+				},
+				{
+					"title": "Compact (↓1.2M ↑340K)",
+					"value": "compact"
+				},
+				{
+					"title": "Download Only (↓ 1.2 MB/s)",
+					"value": "download-only"
+				},
+				{
+					"title": "Upload Only (↑ 340 KB/s)",
+					"value": "upload-only"
+				},
+				{
+					"title": "Combined (1.5 MB/s)",
+					"value": "combined"
+				},
+				{
+					"title": "Minimal (1.2/0.3)",
+					"value": "minimal"
+				},
+				{
+					"title": "Custom Template",
+					"value": "custom"
+				}
+			]
+		},
+		{
+			"name": "customTemplate",
+			"title": "Custom Template",
+			"description": "Custom format using placeholders: {down}, {up}, {total}, {down_icon}, {up_icon}. Example: '{down_icon} {down} {up_icon} {up}'",
+			"type": "textfield",
+			"required": false,
+			"default": ""
+		},
+		{
+			"name": "textDensity",
+			"title": "Text Density",
+			"description": "Controls how much detail is shown in the menu bar",
+			"type": "dropdown",
+			"required": false,
+			"default": "default",
+			"data": [
+				{
+					"title": "Compact",
+					"value": "compact"
+				},
+				{
+					"title": "Default",
+					"value": "default"
+				},
+				{
+					"title": "Detailed",
+					"value": "detailed"
+				}
+			]
+		}
+	],
+	"dependencies": {
+		"@raycast/api": "^1.104.9",
+		"@raycast/utils": "^2.2.3"
+	},
+	"devDependencies": {
+		"@irfnd/prettier-config": "^1.5.2",
+		"@raycast/eslint-config": "^2.0.4",
+		"@types/node": "22.13.10",
+		"@types/react": "19.0.10",
+		"eslint": "^10.0.3",
+		"prettier": "^3.8.1",
+		"typescript": "^5.8.2"
+	},
+	"scripts": {
+		"build": "ray build",
+		"dev": "ray develop",
+		"fix-lint": "ray lint --fix",
+		"lint": "ray lint",
+		"format": "prettier --write .",
+		"prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+		"publish": "npx @raycast/api@latest publish"
+	},
+	"prettier": "@irfnd/prettier-config"
+}
