@@ -5,7 +5,7 @@ import { CACHE_KEYS } from '../utils/constants';
 import { ERR_NETWORK_STATS } from '../utils/messages';
 import { calculateSpeed, getNetworkSample } from '../utils/network-stats';
 
-const cache = new Cache();
+const cache = new Cache({ namespace: 'throughput' });
 
 export function useNetworkTraffic() {
 	const [speed, setSpeed] = useState<NetworkSpeed | null>(null);

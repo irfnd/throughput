@@ -11,15 +11,23 @@
 	],
 	"categories": [
 		"System",
-		"Data",
-		"Documentation",
-		"Other"
+		"Data"
+	],
+	"keywords": [
+		"network",
+		"speed",
+		"bandwidth",
+		"throughput",
+		"menu-bar",
+		"monitor",
+		"ookla"
 	],
 	"license": "MIT",
 	"commands": [
 		{
 			"name": "network-monitor",
 			"title": "Network Monitor",
+			"subtitle": "Throughput",
 			"description": "Real-time network speed monitor in the menu bar",
 			"mode": "menu-bar",
 			"interval": "10s"
@@ -27,6 +35,7 @@
 		{
 			"name": "network-detail",
 			"title": "Network Detail",
+			"subtitle": "Throughput",
 			"description": "Detail information of your network",
 			"mode": "view"
 		}
@@ -72,7 +81,8 @@
 			"description": "Type any emoji or character to override the predefined icon (leave empty to use predefined)",
 			"type": "textfield",
 			"required": false,
-			"default": ""
+			"default": "",
+			"placeholder": "e.g. 🚀 or leave empty"
 		},
 		{
 			"name": "textPreset",
@@ -118,7 +128,8 @@
 			"description": "Custom format using placeholders: {down}, {up}, {total}, {down_icon}, {up_icon}. Example: '{down_icon} {down} {up_icon} {up}'",
 			"type": "textfield",
 			"required": false,
-			"default": ""
+			"default": "",
+			"placeholder": "{down_icon} {down} {up_icon} {up}"
 		},
 		{
 			"name": "textDensity",
@@ -144,20 +155,20 @@
 		}
 	],
 	"dependencies": {
-		"@raycast/api": "^1.104.9",
-		"@raycast/utils": "^2.2.3"
+		"@raycast/api": "^2.15.1",
+		"@raycast/utils": "^2.3.3"
 	},
 	"devDependencies": {
 		"@irfnd/prettier-config": "^1.5.2",
 		"@raycast/eslint-config": "^2.0.4",
-		"@types/node": "22.13.10",
-		"@types/react": "19.0.10",
+		"@types/node": "26.6.5",
+		"@types/react": "19.3.0",
 		"eslint": "^10.0.3",
 		"prettier": "^3.8.1",
 		"typescript": "^5.8.2"
 	},
 	"scripts": {
-		"build": "ray build -e dist -o ./dist",
+		"build": "ray build",
 		"dev": "ray develop",
 		"fix-lint": "ray lint --fix",
 		"lint": "ray lint",

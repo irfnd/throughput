@@ -1,10 +1,10 @@
 import { Action, ActionPanel, Detail, Icon, getPreferenceValues, openExtensionPreferences } from '@raycast/api';
-import { useNetworkTraffic } from './hooks/use-network-traffic';
+import { useLiveTraffic } from './hooks/use-live-traffic';
 import { useSpeedtest } from './hooks/use-speedtest';
 import { NetworkSpeed } from './types/network';
 import { TextDensityType, ThroughputPreferences } from './types/preferences';
 import { SpeedtestResult } from './types/speedtest';
-import { formatSpeed } from './utils/format';
+import { formatBandwidth, formatMenuBarTitle, formatSpeed } from './utils/format';
 import { mdError, mdResults, mdRunning, mdWelcome } from './utils/messages';
 
 // ─── Markdown ────────────────────────────────────────────────
@@ -14,6 +14,18 @@ function resolveMarkdown(isLoading: boolean, error: string | null, result: Speed
 	if (error) return mdError(error);
 	if (result) return mdResults(result);
 	return mdWelcome();
+}
+
+function buildLiveSubtitle(speed: NetworkSpeed | null, prefs: ThroughputPreferences): string {
+	if (!speed) return 'Live: —';
+	const title = formatMenuBarTitle(
+		speed.downloadSpeed,
+		speed.uploadSpeed,
+		prefs.textPreset,
+		prefs.textDensity,
+		prefs.customTemplate,
+	);
+	return `Live: ${title}`;
 }
 
 // ─── Sub-components ──────────────────────────────────────────
@@ -56,17 +68,18 @@ function SpeedtestMetadata(props: { result: SpeedtestResult; lastRunAt: Date | n
 // ─── Main Command ────────────────────────────────────────────
 
 export default function NetworkDetail() {
-	const { textDensity } = getPreferenceValues<ThroughputPreferences>();
-	const { speed, interfaceName } = useNetworkTraffic();
+	const prefs = getPreferenceValues<ThroughputPreferences>();
+	const { speed, interfaceName } = useLiveTraffic();
 	const { result, isLoading, error, revalidate, lastRunAt } = useSpeedtest();
 
 	return (
 		<Detail
 			isLoading={isLoading}
+			navigationTitle={buildLiveSubtitle(speed, prefs)}
 			markdown={resolveMarkdown(isLoading, error, result)}
 			metadata={
 				<Detail.Metadata>
-					<SpeedMetadata speed={speed} interfaceName={interfaceName} density={textDensity} />
+					<SpeedMetadata speed={speed} interfaceName={interfaceName} density={prefs.textDensity} />
 					<Detail.Metadata.Separator />
 					{result ? (
 						<SpeedtestMetadata result={result} lastRunAt={lastRunAt} />
@@ -78,6 +91,15 @@ export default function NetworkDetail() {
 			actions={
 				<ActionPanel>
 					<Action title='Run Speed Test' icon={Icon.Play} onAction={revalidate} />
+					{result && (
+						<Action.CopyToClipboard
+							title='Copy Results'
+							content={`Download: ${formatBandwidth(result.download.bandwidth)}\nUpload: ${formatBandwidth(result.upload.bandwidth)}\nPing: ${result.ping.latency.toFixed(1)} ms\nISP: ${result.isp}`}
+						/>
+					)}
+					{result?.interface.externalIp && (
+						<Action.CopyToClipboard title='Copy External IP' content={result.interface.externalIp} />
+					)}
 					{result?.result.url && <Action.OpenInBrowser title='View on Speedtest.net' url={result.result.url} />}
 					<Action title='Open Preferences' icon={Icon.Gear} onAction={openExtensionPreferences} />
 				</ActionPanel>
